@@ -1,0 +1,6 @@
+# Marketplace frontend
+Run `npm install`, copy `.env.example` to `.env`, configure gateway URL, then `npm run dev`. Run `npm test` and `npm run build`.
+
+API contract assumptions (verify against gateway before demo): GET/POST /api/{sellers,products,customers,orders}; PUT/DELETE /api/{resource}/{id}; PATCH /api/orders/{id}/status with {status}; PATCH /api/orders/{id}/cancel. Lists return JSON arrays. Fields are defined in src/main.jsx and API paths in src/api.js. Product stock field is `stock`, price is `price`, sellerId links seller; orders use customerId and items [{productId,quantity}], status and totalAmount. Backend is authoritative for totals, stock and transitions. Adjust field names and status values to actual backend. No mock data. Authentication/CORS must be coordinated with gateway/security owners.
+
+Manual integration test: start Eureka, backend and gateway, then frontend. Verify each list, create/edit/delete disposable seller/customer/product, product search/category/seller filters, create order and confirm server total/inventory, edit order if permitted, filter history, update status, cancel and confirm inventory, test invalid input and stopped gateway. Record actual results and screenshots; do not claim unrun tests passed.

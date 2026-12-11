@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {orderTotal,lowStock,matches} from '../src/model.js';
+test('order total uses quantities and cents',()=>assert.equal(orderTotal([{productId:'a',quantity:3}],[{id:'a',price:2.35}]),7.05));test('low stock includes threshold',()=>assert.equal(lowStock([{stock:5},{stock:6},{stock:0},{}]).length,2));test('case insensitive search',()=>assert.ok(matches({name:'Laptop'},'LAP')));
