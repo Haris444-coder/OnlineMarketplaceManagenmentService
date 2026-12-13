@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Product Form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<head><title>Product Form</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 <main>
     <h1 th:text="${product.id == null} ? 'Add Product' : 'Edit Product'"></h1>
     <p th:if="${error}" class="error" th:text="${error}"></p>
-    <form class="card" th:action="@{/products/save}" th:object="${product}" method="post">
+    <form class="card validate" novalidate th:action="@{/products/save}" th:object="${product}" method="post">
         <input type="hidden" th:field="*{id}">
-        <label>Name <input th:field="*{name}" required></label>
-        <label>Description <textarea th:field="*{description}" required></textarea></label>
+        <label>Name <input th:field="*{name}" required minlength="2"></label>
+        <label>Description <textarea th:field="*{description}" required minlength="5"></textarea></label>
         <label>Category
             <select th:field="*{category}" required>
                 <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
@@ -34,5 +34,6 @@
         <a class="btn" th:href="@{/products}">Cancel</a>
     </form>
 </main>
+<script th:src="@{/js/validation.js}"></script>
 </body>
 </html>

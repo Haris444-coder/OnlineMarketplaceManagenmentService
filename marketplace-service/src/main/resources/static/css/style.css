@@ -1,17 +1,131 @@
-body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
-.navbar { display: flex; gap: 16px; align-items: center; background: #1f3a5f; padding: 12px 24px; }
-.navbar a { color: #fff; text-decoration: none; }
-.navbar a:hover { text-decoration: underline; }
-.navbar .user { margin-left: auto; color: #cfd8e3; }
-.navbar .logout button { background: #e05252; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
-main { padding: 24px; }
-.dashboard, .card { background: #fff; padding: 16px 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); margin-bottom: 16px; }
-table { width: 100%; border-collapse: collapse; background: #fff; }
-th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
-th { background: #e9eef5; }
+/* Group 7 Project - COMP303_001 | Parineet Kaur | 2026-12-13
+   Hand-drawn black & white theme matching the folder logo */
+:root {
+    --primary: #111111;     /* ink black, like the logo */
+    --accent: #f2c94c;      /* soft highlighter yellow */
+    --danger: #d64545;
+    --bg: #fffdf9;          /* paper white */
+    --card: #ffffff;
+    --text: #111111;
+    --muted: #555555;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    display: flex; align-items: center; gap: 24px;
+    background: #ffffff; border-bottom: 3px solid #111111;
+    padding: 10px 28px; position: sticky; top: 0; z-index: 10;
+}
+.navbar .brand img { display: block; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+    color: #111111; text-decoration: none; padding: 8px 12px; border-radius: 8px;
+    font-weight: 600; transition: background .2s;
+}
+.nav-links a:hover { background: var(--accent); }
+.navbar .user { margin-left: auto; color: var(--muted); }
+.navbar .user b { color: #111111; }
+.navbar .logout button {
+    background: #111111; color: #ffffff; font-weight: 600;
+    border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+}
+
+/* ---------- Layout ---------- */
+main { max-width: 1200px; margin: 0 auto; padding: 32px 28px; }
+h1 { margin-top: 0; }
+
+.card, .dashboard {
+    background: var(--card); border: 2px solid #111111; border-radius: var(--radius);
+    padding: 20px 24px; margin-bottom: 20px; box-shadow: 4px 4px 0 #111111;
+}
+.dashboard { border-left: 8px solid var(--accent); }
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 2px solid #111111; margin-top: 16px;
+}
+th { background: var(--primary); color: #fff; text-align: left; padding: 12px; }
+td { padding: 12px; border-bottom: 1px solid #e5e1da; }
+tr:hover td { background: #fff8dc; }
+
+/* ---------- Forms ---------- */
+label { display: block; margin-top: 12px; font-weight: 600; color: var(--muted); }
+input, select, textarea {
+    width: 100%; max-width: 420px; padding: 9px 11px; margin-top: 4px;
+    border: 2px solid #111111; border-radius: 8px; font-size: 0.95em; background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px var(--accent); }
 form.inline { display: inline; }
-label { display: block; margin-top: 10px; }
-input, select, textarea { width: 100%; max-width: 400px; padding: 6px; }
-.btn { display: inline-block; padding: 6px 12px; background: #1f3a5f; color: #fff; border: none; border-radius: 4px; text-decoration: none; cursor: pointer; }
-.btn.danger { background: #e05252; }
-.error { color: #b00020; background: #fde7ea; padding: 8px; border-radius: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block; padding: 8px 14px; margin: 4px 2px;
+    background: var(--primary); color: #fff; border: 2px solid #111111; border-radius: 8px;
+    text-decoration: none; cursor: pointer; font-size: 0.9em;
+    transition: transform .1s, box-shadow .1s;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--accent); }
+.btn.danger { background: var(--danger); }
+
+/* ---------- Messages ---------- */
+.error { color: #8b1a1a; background: #fde7ea; border: 2px solid var(--danger); padding: 10px 14px; border-radius: 8px; }
+
+/* ---------- Live validation ---------- */
+input.invalid, select.invalid, textarea.invalid { border-color: var(--danger); }
+input.valid, select.valid, textarea.valid { border-color: #3c9a5f; }
+.field-error { display: block; color: #b00020; font-size: 0.85em; min-height: 1em; }
+
+/* ---------- Loading animation: pointer moving around the folder ---------- */
+.loader-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity .3s;
+}
+.loader-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.loader-box { position: relative; width: 240px; height: 200px; }
+
+/* folder stays still in the centre */
+.loader-folder {
+    position: absolute; top: 50%; left: 50%;
+    width: 150px; transform: translate(-50%, -50%);
+}
+
+/* pointer travels clockwise around the folder and "clicks" at each corner */
+.loader-cursor {
+    position: absolute; top: 0; left: 0; width: 26px;
+    animation: cursor-path 2.4s ease-in-out infinite;
+}
+@keyframes cursor-path {
+    0%   { transform: translate(28px, 18px); }
+    22%  { transform: translate(200px, 18px); }
+    25%  { transform: translate(200px, 18px) scale(.85); }
+    28%  { transform: translate(200px, 18px); }
+    47%  { transform: translate(200px, 160px); }
+    50%  { transform: translate(200px, 160px) scale(.85); }
+    53%  { transform: translate(200px, 160px); }
+    72%  { transform: translate(28px, 160px); }
+    75%  { transform: translate(28px, 160px) scale(.85); }
+    78%  { transform: translate(28px, 160px); }
+    100% { transform: translate(28px, 18px); }
+}
+
+/* ---------- Login page ---------- */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-card { width: 100%; max-width: 400px; text-align: center; }
+.login-card form { text-align: left; }
+.login-card input { max-width: none; }
+.login-logo { width: 110px; margin-bottom: 4px; }
+.login-btn { width: 100%; margin-top: 18px; padding: 10px; font-size: 1em; }
+.success { color: #1e6b3a; background: #e6f4ea; border: 2px solid #3c9a5f; padding: 10px 14px; border-radius: 8px; }
+.demo-accounts {
+    margin-top: 20px; padding-top: 14px; border-top: 2px dashed #111111;
+    display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; color: var(--muted);
+}
+.demo-accounts b { color: #111111; }

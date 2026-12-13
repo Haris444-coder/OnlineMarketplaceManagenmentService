@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Group 7 Project - COMP303_001 | Parineet Kaur | <your number> | 2026-12-13 | Order history page -->
+<head><title>Order History</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Order History</h1>
+
+    <form class="card" th:action="@{/orders}" method="get">
+        <label>Customer
+            <select name="customerId">
+                <option value="">All customers</option>
+                <option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.name}"
+                        th:selected="${c.id == customerId}"></option>
+            </select>
+        </label>
+        <button class="btn" type="submit">Show history</button>
+    </form>
+
+    <a class="btn" th:href="@{/orders/new}">+ Place Order</a>
+
+    <table>
+        <tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.orderDate}"></td>
+            <td th:text="${customerNames[o.customerId] ?: o.customerId}"></td>
+            <td th:text="${#lists.size(o.items)}"></td>
+            <td th:text="${'$' + #numbers.formatDecimal(o.totalAmount, 1, 2)}"></td>
+            <td th:text="${o.status}"></td>
+            <td><a class="btn" th:href="@{/orders/{id}(id=${o.id})}">View</a></td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

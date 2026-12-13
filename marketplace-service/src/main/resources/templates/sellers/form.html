@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>Seller Form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<head><title>Seller Form</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
 <body>
 <div th:replace="~{fragments/layout :: navbar}"></div>
 <main>
     <h1 th:text="${seller.id == null} ? 'Add Seller' : 'Edit Seller'"></h1>
     <p th:if="${error}" class="error" th:text="${error}"></p>
-    <form class="card" th:action="@{/sellers/save}" th:object="${seller}" method="post">
+    <form class="card validate" novalidate th:action="@{/sellers/save}" th:object="${seller}" method="post">
         <input type="hidden" th:field="*{id}">
-        <label>Name <input th:field="*{name}" required></label>
-        <label>Business Name <input th:field="*{businessName}" required></label>
-        <label>Email <input type="email" th:field="*{email}" required></label>
-        <label>Phone <input th:field="*{phone}" required></label>
-        <label>Business Address <input th:field="*{businessAddress}" required></label>
+        <label>Name <input th:field="*{name}" required minlength="2"></label>
+        <label>Business Name <input th:field="*{businessName}" required minlength="2"></label>
+        <label>Email <input type="email" th:field="*{email}" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-error="Enter a valid email like name@example.com"></label>
+        <label>Phone <input th:field="*{phone}" required pattern="[0-9+\(\)\-\s]{7,20}" data-error="Enter a valid phone number (7-20 digits)"></label>
+        <label>Business Address <input th:field="*{businessAddress}" required minlength="5"></label>
         <label>Status
             <select th:field="*{status}">
                 <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"></option>
@@ -23,5 +23,6 @@
         <a class="btn" th:href="@{/sellers}">Cancel</a>
     </form>
 </main>
+<script th:src="@{/js/validation.js}"></script>
 </body>
 </html>
