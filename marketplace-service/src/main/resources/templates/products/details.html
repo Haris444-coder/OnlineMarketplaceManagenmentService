@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Product Details</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Product Details</h1>
+    <div class="card" th:object="${product}">
+        <img th:if="*{imageUrl}" th:src="*{imageUrl}" alt="product image" style="max-width:200px">
+        <p><b>Name:</b> <span th:text="*{name}"></span></p>
+        <p><b>Description:</b> <span th:text="*{description}"></span></p>
+        <p><b>Category:</b> <span th:text="*{category}"></span></p>
+        <p><b>Price:</b> <span th:text="${'$' + #numbers.formatDecimal(product.price, 1, 2)}"></span></p>
+        <p><b>Stock:</b> <span th:text="*{stock}"></span></p>
+        <p><b>Seller:</b> <span th:text="${sellerNames[product.sellerId] ?: product.sellerId}"></span></p>
+        <p><b>Status:</b> <span th:text="*{status}"></span></p>
+    </div>
+    <a th:if="${isAdmin or isSeller}" class="btn" th:href="@{/products/{id}/edit(id=${product.id})}">Edit</a>
+    <a class="btn" th:href="@{/products}">Back</a>
+</main>
+</body>
+</html>

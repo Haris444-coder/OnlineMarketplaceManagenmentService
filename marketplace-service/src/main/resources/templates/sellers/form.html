@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Seller Form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1 th:text="${seller.id == null} ? 'Add Seller' : 'Edit Seller'"></h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+    <form class="card" th:action="@{/sellers/save}" th:object="${seller}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>Name <input th:field="*{name}" required></label>
+        <label>Business Name <input th:field="*{businessName}" required></label>
+        <label>Email <input type="email" th:field="*{email}" required></label>
+        <label>Phone <input th:field="*{phone}" required></label>
+        <label>Business Address <input th:field="*{businessAddress}" required></label>
+        <label>Status
+            <select th:field="*{status}">
+                <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"></option>
+            </select>
+        </label>
+        <br>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn" th:href="@{/sellers}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

@@ -44,6 +44,10 @@ public class SecurityConfig {
             .authorizeExchange(ex -> ex
                 .pathMatchers("/login", "/css/**").permitAll()
                 .pathMatchers("/sellers/**", "/customers/**").hasRole("ADMIN")
+                // only ADMIN and SELLER can change products
+                .pathMatchers("/products/new", "/products/save",
+                              "/products/*/edit", "/products/*/delete").hasAnyRole("ADMIN", "SELLER")
+                // everyone logged in can browse products
                 .anyExchange().authenticated())
             .formLogin(Customizer.withDefaults())
             .httpBasic(Customizer.withDefaults())

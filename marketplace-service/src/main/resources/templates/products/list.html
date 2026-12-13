@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Products</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Products</h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <!-- Search by name -->
+    <form class="card" th:action="@{/products}" method="get">
+        <label>Search by name <input name="name" th:value="${name}"></label>
+        <button class="btn" type="submit">Search</button>
+    </form>
+
+    <!-- Filter by category -->
+    <form class="card" th:action="@{/products}" method="get">
+        <label>Filter by category
+            <select name="category">
+                <option value="">All categories</option>
+                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"
+                        th:selected="${c == category}"></option>
+            </select>
+        </label>
+        <button class="btn" type="submit">Filter</button>
+        <a class="btn" th:href="@{/products}">Clear</a>
+    </form>
+
+    <a th:if="${isAdmin or isSeller}" class="btn" th:href="@{/products/new}">+ Add Product</a>
+
+    <table>
+        <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Seller</th><th>Status</th><th>Actions</th></tr>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.category}"></td>
+            <td th:text="${'$' + #numbers.formatDecimal(p.price, 1, 2)}"></td>
+            <td th:text="${p.stock}"></td>
+            <td th:text="${sellerNames[p.sellerId] ?: p.sellerId}"></td>
+            <td th:text="${p.status}"></td>
+            <td>
+                <a class="btn" th:href="@{/products/{id}(id=${p.id})}">View</a>
+                <th:block th:if="${isAdmin or isSeller}">
+                    <a class="btn" th:href="@{/products/{id}/edit(id=${p.id})}">Edit</a>
+                    <form class="inline" th:action="@{/products/{id}/delete(id=${p.id})}" method="post"
+                          onsubmit="return confirm('Delete this product?');">
+                        <button class="btn danger" type="submit">Delete</button>
+                    </form>
+                </th:block>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>
