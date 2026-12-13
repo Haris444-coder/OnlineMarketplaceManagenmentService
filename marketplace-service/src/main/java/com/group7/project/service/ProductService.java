@@ -1,14 +1,16 @@
 package com.group7.project.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.group7.project.model.Product;
+import com.group7.project.repository.OrderRepository;
 import com.group7.project.repository.ProductRepository;
 import com.group7.project.repository.SellerRepository;
-import com.group7.project.model.Product;
+
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-import com.group7.project.repository.OrderRepository;
 
 //Group 7 Project - COMP303_001
 //NAME: Haris Maleji

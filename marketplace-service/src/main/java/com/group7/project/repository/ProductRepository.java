@@ -1,8 +1,8 @@
 
 package com.group7.project.repository;
 
-import org.springframework.stereotype.Repository;
 import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
+import org.springframework.stereotype.Repository;
 
 import com.group7.project.model.Product;
 
