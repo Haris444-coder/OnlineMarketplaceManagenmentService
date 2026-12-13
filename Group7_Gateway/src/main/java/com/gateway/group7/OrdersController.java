@@ -21,50 +21,58 @@ public class OrdersController {
 
     // GET - List all orders
     @GetMapping
-    public Mono<ResponseEntity<String>> getAllOrders() {
-        return forwardGet("/api/orders");
+    public Mono<ResponseEntity<String>> getAllOrders(
+            @RequestHeader("Authorization") String authorization) {
+
+        return forwardGet("/api/orders", authorization);
     }
 
     // GET - Retrieve order by ID
     @GetMapping("/{id}")
     public Mono<ResponseEntity<String>> getOrderById(
-            @PathVariable String id) {
+            @PathVariable String id,
+            @RequestHeader("Authorization") String authorization) {
 
-        return forwardGet("/api/orders/" + id);
+        return forwardGet("/api/orders/" + id, authorization);
     }
 
     // POST - Create a new order
     @PostMapping
     public Mono<ResponseEntity<String>> createOrder(
-            @RequestBody String orderData) {
+            @RequestBody String orderData,
+            @RequestHeader("Authorization") String authorization) {
 
-        return forwardPost("/api/orders", orderData);
+        return forwardPost("/api/orders", orderData, authorization);
     }
 
     // PUT - Update an existing order
     @PutMapping("/{id}")
     public Mono<ResponseEntity<String>> updateOrder(
             @PathVariable String id,
-            @RequestBody String orderData) {
+            @RequestBody String orderData,
+            @RequestHeader("Authorization") String authorization) {
 
-        return forwardPut("/api/orders/" + id, orderData);
+        return forwardPut("/api/orders/" + id, orderData, authorization);
     }
 
     // DELETE - Delete an order
     @DeleteMapping("/{id}")
     public Mono<ResponseEntity<String>> deleteOrder(
-            @PathVariable String id) {
+            @PathVariable String id,
+            @RequestHeader("Authorization") String authorization) {
 
-        return forwardDelete("/api/orders/" + id);
+        return forwardDelete("/api/orders/" + id, authorization);
     }
 
     // GET - Retrieve a customer's order history
     @GetMapping("/customer/{customerId}")
     public Mono<ResponseEntity<String>> getCustomerOrderHistory(
-            @PathVariable String customerId) {
+            @PathVariable String customerId,
+            @RequestHeader("Authorization") String authorization) {
 
         return forwardGet(
-            "/api/orders/customer/" + customerId
+            "/api/orders/customer/" + customerId,
+            authorization
         );
     }
 
@@ -72,32 +80,38 @@ public class OrdersController {
     @PatchMapping("/{id}/status")
     public Mono<ResponseEntity<String>> updateOrderStatus(
             @PathVariable String id,
-            @RequestBody String statusData) {
+            @RequestBody String statusData,
+            @RequestHeader("Authorization") String authorization) {
 
         return forwardPatch(
             "/api/orders/" + id + "/status",
-            statusData
+            statusData,
+            authorization
         );
     }
 
-    // POST - Cancel an order
-    @PostMapping("/{id}/cancel")
+    // PATCH - Cancel an order
+    @PatchMapping("/{id}/cancel")
     public Mono<ResponseEntity<String>> cancelOrder(
-            @PathVariable String id) {
+            @PathVariable String id,
+            @RequestHeader("Authorization") String authorization) {
 
-        return forwardPost(
+        return forwardPatch(
             "/api/orders/" + id + "/cancel",
-            "{}"
+            "{}",
+            authorization
         );
     }
 
     // Reusable GET method
-    private Mono<ResponseEntity<String>> forwardGet(String path) {
+    private Mono<ResponseEntity<String>> forwardGet(
+            String path, String authorization) {
 
         return executeRequest(() ->
-            webClientService.getWebClient("MICROSERVICE_1")
+            webClientService.getWebClient("marketplace-service")
                 .get()
                 .uri(path)
+                .header("Authorization", authorization)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )
@@ -106,12 +120,13 @@ public class OrdersController {
 
     // Reusable POST method
     private Mono<ResponseEntity<String>> forwardPost(
-            String path, String data) {
+            String path, String data, String authorization) {
 
         return executeRequest(() ->
-            webClientService.getWebClient("MICROSERVICE_1")
+            webClientService.getWebClient("marketplace-service")
                 .post()
                 .uri(path)
+                .header("Authorization", authorization)
                 .bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
@@ -121,12 +136,13 @@ public class OrdersController {
 
     // Reusable PUT method
     private Mono<ResponseEntity<String>> forwardPut(
-            String path, String data) {
+            String path, String data, String authorization) {
 
         return executeRequest(() ->
-            webClientService.getWebClient("MICROSERVICE_1")
+            webClientService.getWebClient("marketplace-service")
                 .put()
                 .uri(path)
+                .header("Authorization", authorization)
                 .bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
@@ -136,12 +152,13 @@ public class OrdersController {
 
     // Reusable PATCH method
     private Mono<ResponseEntity<String>> forwardPatch(
-            String path, String data) {
+            String path, String data, String authorization) {
 
         return executeRequest(() ->
-            webClientService.getWebClient("MICROSERVICE_1")
+            webClientService.getWebClient("marketplace-service")
                 .patch()
                 .uri(path)
+                .header("Authorization", authorization)
                 .bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
@@ -150,19 +167,21 @@ public class OrdersController {
     }
 
     // Reusable DELETE method
-    private Mono<ResponseEntity<String>> forwardDelete(String path) {
+    private Mono<ResponseEntity<String>> forwardDelete(
+            String path, String authorization) {
 
         return executeRequest(() ->
-            webClientService.getWebClient("MICROSERVICE_1")
+            webClientService.getWebClient("marketplace-service")
                 .delete()
                 .uri(path)
+                .header("Authorization", authorization)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )
         );
     }
 
-    // Common error handling
+    // Error handling
     private Mono<ResponseEntity<String>> executeRequest(
             Supplier<Mono<ResponseEntity<String>>> request) {
 

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import reactor.core.publisher.Mono;
@@ -19,131 +20,198 @@ import reactor.core.publisher.Mono;
 @RequestMapping("/api/products")
 public class ProductsController {
 
-	private final WebClientService webClientService;
+    private final WebClientService webClientService;
 
-	public ProductsController(WebClientService webClientService) {
-		this.webClientService = webClientService;
-	}
+    public ProductsController(WebClientService webClientService) {
+        this.webClientService = webClientService;
+    }
 
-	@GetMapping
-	public Mono<ResponseEntity<String>> getAllProducts() {
-		// placeholder
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
-			// placeholder
-			return webClient.get().uri("/api/products").exchangeToMono(response -> response.toEntity(String.class))
-					.onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @GetMapping
+    public Mono<ResponseEntity<String>> getAllProducts(
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@GetMapping("/{id}")
-	public Mono<ResponseEntity<String>> getProductById(@PathVariable String id) {
+            return webClient.get()
+                    .uri("/api/products")
+                    .header("Authorization", authorization)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.get().uri("/api/products/" + id)
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @GetMapping("/{id}")
+    public Mono<ResponseEntity<String>> getProductById(
+            @PathVariable String id,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@GetMapping("/search")
-	public Mono<ResponseEntity<String>> searchProducts(@RequestParam String keyword) {
+            return webClient.get()
+                    .uri("/api/products/" + id)
+                    .header("Authorization", authorization)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.get()
-					.uri(uriBuilder -> uriBuilder.path("/api/products/search").queryParam("keyword", keyword).build())
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @GetMapping("/search")
+    public Mono<ResponseEntity<String>> searchProducts(
+            @RequestParam String name,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@GetMapping("/category/{category}")
-	public Mono<ResponseEntity<String>> getProductsByCategory(@PathVariable String category) {
+            return webClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/api/products/search")
+                            .queryParam("name", name)
+                            .build())
+                    .header("Authorization", authorization)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.get().uri("/api/products/category/" + category)
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @GetMapping("/category/{category}")
+    public Mono<ResponseEntity<String>> getProductsByCategory(
+            @PathVariable String category,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@GetMapping("/seller/{sellerId}")
-	public Mono<ResponseEntity<String>> getProductsBySeller(@PathVariable String sellerId) {
+            return webClient.get()
+                    .uri("/api/products/category/" + category)
+                    .header("Authorization", authorization)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.get().uri("/api/products/seller/" + sellerId)
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @GetMapping("/seller/{sellerId}")
+    public Mono<ResponseEntity<String>> getProductsBySeller(
+            @PathVariable String sellerId,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@PostMapping
-	public Mono<ResponseEntity<String>> createProduct(@RequestBody String productData) {
+            return webClient.get()
+                    .uri("/api/products/seller/" + sellerId)
+                    .header("Authorization", authorization)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.post().uri("/api/products").bodyValue(productData)
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @PostMapping
+    public Mono<ResponseEntity<String>> createProduct(
+            @RequestBody String productData,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@PutMapping("/{id}")
-	public Mono<ResponseEntity<String>> updateProduct(@PathVariable String id, @RequestBody String productData) {
+            return webClient.post()
+                    .uri("/api/products")
+                    .header("Authorization", authorization)
+                    .bodyValue(productData)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.put().uri("/api/products/" + id).bodyValue(productData)
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @PutMapping("/{id}")
+    public Mono<ResponseEntity<String>> updateProduct(
+            @PathVariable String id,
+            @RequestBody String productData,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
-	@DeleteMapping("/{id}")
-	public Mono<ResponseEntity<String>> deleteProduct(@PathVariable String id) {
+            return webClient.put()
+                    .uri("/api/products/" + id)
+                    .header("Authorization", authorization)
+                    .bodyValue(productData)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
 
-		try {
-			WebClient webClient = webClientService.getWebClient("MICROSERVICE_1");
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 
-			return webClient.delete().uri("/api/products/" + id)
-					.exchangeToMono(response -> response.toEntity(String.class)).onErrorResume(
-							error -> Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable")));
+    @DeleteMapping("/{id}")
+    public Mono<ResponseEntity<String>> deleteProduct(
+            @PathVariable String id,
+            @RequestHeader("Authorization") String authorization) {
 
-		} catch (Exception error) {
-			return Mono.just(ResponseEntity.status(503).body("Microservice 1 is unavailable"));
-		}
-	}
+        try {
+            WebClient webClient =
+                    webClientService.getWebClient("marketplace-service");
 
+            return webClient.delete()
+                    .uri("/api/products/" + id)
+                    .header("Authorization", authorization)
+                    .exchangeToMono(response -> response.toEntity(String.class))
+                    .onErrorResume(error ->
+                            Mono.just(ResponseEntity.status(503)
+                                    .body("Microservice 1 is unavailable")));
+
+        } catch (Exception error) {
+            return Mono.just(ResponseEntity.status(503)
+                    .body("Microservice 1 is unavailable"));
+        }
+    }
 }
