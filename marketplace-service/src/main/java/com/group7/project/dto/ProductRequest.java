@@ -2,11 +2,11 @@ package com.group7.project.dto;
 
 import java.math.BigDecimal;
 
+import com.group7.project.model.Product;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
-
-import com.group7.project.model.Product;
 
 //Group 7 Project - COMP303_001
 //NAME: Haris Maleji

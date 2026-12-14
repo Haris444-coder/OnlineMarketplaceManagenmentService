@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+  Group 7 Project - COMP303_001
+  NAME: Parineet Kaur
+  STUDENT ID: <your number>
+  Group Members: Haris Maleji, Sienna Halladeen, Parineet Kaur, Daniel Pagulong
+  DATE: 2026-12-13
+  Home page with a role-specific dashboard (innovative feature).
+-->
+<head>
+    <title>Marketplace - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}">
+</head>
+<body>
+<!-- pulls in the navbar from fragments/layout.html -->
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main>
+    <h1>Online Marketplace Management</h1>
+    <p>Welcome, <b th:text="${username}"></b>!</p>
+
+    <!-- Role-specific dashboard: each role sees only its own section -->
+    <section th:if="${isAdmin}" class="dashboard">
+        <h2>Admin Dashboard</h2>
+        <p>You can manage sellers, products, customers and all orders.</p>
+    </section>
+
+    <section th:if="${isSeller}" class="dashboard">
+        <h2>Seller Dashboard</h2>
+        <p>You can view products and manage your own product listings.</p>
+    </section>
+
+    <section th:if="${isCustomer}" class="dashboard">
+        <h2>Customer Dashboard</h2>
+        <p>You can browse products, place orders and view your order history.</p>
+    </section>
+</main>
+</body>
+</html>

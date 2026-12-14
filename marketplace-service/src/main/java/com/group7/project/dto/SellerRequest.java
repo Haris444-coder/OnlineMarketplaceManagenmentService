@@ -1,9 +1,9 @@
 package com.group7.project.dto;
 
+import com.group7.project.model.Seller;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-
-import com.group7.project.model.Seller;
 
 //Group 7 Project - COMP303_001
 //NAME: Haris Maleji

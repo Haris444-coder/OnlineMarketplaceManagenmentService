@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Product Form</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1 th:text="${product.id == null} ? 'Add Product' : 'Edit Product'"></h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+    <form class="card validate" novalidate th:action="@{/products/save}" th:object="${product}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>Name <input th:field="*{name}" required minlength="2"></label>
+        <label>Description <textarea th:field="*{description}" required minlength="5"></textarea></label>
+        <label>Category
+            <select th:field="*{category}" required>
+                <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+            </select>
+        </label>
+        <label>Price <input type="number" step="0.01" min="0" th:field="*{price}" required></label>
+        <label>Stock <input type="number" min="0" th:field="*{stock}" required></label>
+        <label>Image URL (optional) <input th:field="*{imageUrl}"></label>
+        <label>Seller
+            <select th:field="*{sellerId}" required>
+                <option value="">-- choose seller --</option>
+                <option th:each="s : ${sellers}" th:value="${s.id}" th:text="${s.name}"></option>
+            </select>
+        </label>
+        <label>Status
+            <select th:field="*{status}">
+                <option th:each="st : ${statuses}" th:value="${st}" th:text="${st}"></option>
+            </select>
+        </label>
+        <br>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn" th:href="@{/products}">Cancel</a>
+    </form>
+</main>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

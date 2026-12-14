@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Seller Details</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Seller Details</h1>
+    <div class="card" th:object="${seller}">
+        <p><b>Name:</b> <span th:text="*{name}"></span></p>
+        <p><b>Business:</b> <span th:text="*{businessName}"></span></p>
+        <p><b>Email:</b> <span th:text="*{email}"></span></p>
+        <p><b>Phone:</b> <span th:text="*{phone}"></span></p>
+        <p><b>Address:</b> <span th:text="*{businessAddress}"></span></p>
+        <p><b>Registered:</b> <span th:text="*{registrationDate}"></span></p>
+        <p><b>Status:</b> <span th:text="*{status}"></span></p>
+    </div>
+    <a class="btn" th:href="@{/sellers/{id}/edit(id=${seller.id})}">Edit</a>
+    <a class="btn" th:href="@{/sellers}">Back</a>
+</main>
+</body>
+</html>

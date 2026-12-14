@@ -1,8 +1,9 @@
 package com.group7.project.repository;
 
 import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
-import com.group7.project.model.Customer;
 import org.springframework.stereotype.Repository;
+
+import com.group7.project.model.Customer;
 
 //Group 7 Project - COMP303_001
 //NAME: Haris Maleji

@@ -1,24 +1,27 @@
 
 package com.group7.project.service;
 
-import org.springframework.stereotype.Service;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.group7.project.model.Customer;
 import com.group7.project.model.Order;
 import com.group7.project.model.OrderItem;
 import com.group7.project.model.Product;
-import com.group7.project.model.Customer;
+import com.group7.project.repository.CustomerRepository;
 import com.group7.project.repository.OrderRepository;
 import com.group7.project.repository.ProductRepository;
-import com.group7.project.repository.CustomerRepository;
+
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.List;
-import java.util.HashSet;
-import java.util.Set;
-import org.springframework.transaction.annotation.Transactional;
 
 //Group 7 Project - COMP303_001
 //NAME: Haris Maleji

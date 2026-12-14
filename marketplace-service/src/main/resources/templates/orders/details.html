@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Group 7 Project - COMP303_001 | Parineet Kaur | <your number> | 2026-12-13 | Order details page -->
+<head><title>Order Details</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Order Details</h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <div class="card">
+        <p><b>Customer:</b> <span th:text="${customerNames[order.customerId] ?: order.customerId}"></span></p>
+        <p><b>Date:</b> <span th:text="${order.orderDate}"></span></p>
+        <p><b>Shipping address:</b> <span th:text="${order.shippingAddress}"></span></p>
+        <p><b>Status:</b> <span th:text="${order.status}"></span></p>
+    </div>
+
+    <table>
+        <tr><th>Product</th><th>Unit Price</th><th>Quantity</th><th>Subtotal</th></tr>
+        <tr th:each="i : ${order.items}">
+            <td th:text="${productNames[i.productId] ?: i.productId}"></td>
+            <td th:text="${'$' + #numbers.formatDecimal(i.unitPrice, 1, 2)}"></td>
+            <td th:text="${i.quantity}"></td>
+            <td th:text="${'$' + #numbers.formatDecimal(i.subtotal, 1, 2)}"></td>
+        </tr>
+    </table>
+    <h2>Total: <span th:text="${'$' + #numbers.formatDecimal(order.totalAmount, 1, 2)}"></span></h2>
+
+    <!-- ADMIN: update status (invalid transitions are rejected by the service) -->
+    <form th:if="${isAdmin}" class="card" th:action="@{/orders/{id}/status(id=${order.id})}" method="post">
+        <label>Update status
+            <select name="status">
+                <option th:each="s : ${statuses}" th:if="${s.name() != 'CANCELLED'}"
+                        th:value="${s}" th:text="${s}" th:selected="${s == order.status}"></option>
+            </select>
+        </label>
+        <button class="btn" type="submit">Update</button>
+    </form>
+
+    <form class="inline" th:action="@{/orders/{id}/cancel(id=${order.id})}" method="post"
+          onsubmit="return confirm('Cancel this order? Stock will be restored.');">
+        <button class="btn danger" type="submit">Cancel Order</button>
+    </form>
+    <form th:if="${isAdmin}" class="inline" th:action="@{/orders/{id}/delete(id=${order.id})}" method="post"
+          onsubmit="return confirm('Delete this order?');">
+        <button class="btn danger" type="submit">Delete Order</button>
+    </form>
+    <a class="btn" th:href="@{/orders}">Back</a>
+</main>
+</body>
+</html>
