@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+  Group 7 Project - COMP303_001
+  NAME: Parineet Kaur
+  STUDENT ID: <your number>
+  Group Members: Haris Maleji, Sienna Halladeen, Parineet Kaur, Daniel Pagulong
+  DATE: 2026-12-13
+  Custom login page. The form posts to /login, which Spring Security processes.
+-->
+<head>
+    <title>Sign in</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" th:href="@{/images/logo.svg}">
+</head>
+<body class="login-page">
+<main class="login-wrap">
+    <div class="card login-card">
+        <img th:src="@{/images/logo.svg}" alt="Logo" class="login-logo">
+        <h1>Sign in</h1>
+
+        <!-- Spring Security adds ?error after a failed login and ?logout after logging out -->
+        <p th:if="${param.error}" class="error">Invalid username or password.</p>
+        <p th:if="${param.logout}" class="success">You have been signed out.</p>
+
+        <form th:action="@{/login}" method="post">
+            <label>Username <input name="username" required autofocus></label>
+            <label>Password <input type="password" name="password" required></label>
+            <button class="btn login-btn" type="submit">Sign in</button>
+        </form>
+
+        <!-- demo accounts for the presentation -->
+        <div class="demo-accounts">
+            <b>Demo accounts</b>
+            <span>admin / admin123</span>
+            <span>seller / seller123</span>
+            <span>customer / customer123</span>
+        </div>
+    </div>
+</main>
+</body>
+</html>

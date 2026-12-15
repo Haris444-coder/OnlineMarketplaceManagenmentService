@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Group 7 Project - COMP303_001
+  NAME: Parineet Kaur
+  STUDENT ID: <your number>
+  Group Members: Haris Maleji, Sienna Halladeen, Parineet Kaur, Daniel Pagulong
+  DATE: 2026-12-13
+  Shared navigation bar + loading animation. Links are shown based on role flags
+  (isAdmin, isSeller, isCustomer) added by CurrentUserAdvice.
+-->
+<nav th:fragment="navbar" class="navbar">
+
+    <!-- Loading overlay: a mouse pointer moves around the folder while the page loads -->
+    <div id="page-loader" class="loader-overlay hidden">
+        <div class="loader-box">
+            <img th:src="@{/images/folder.svg}" alt="Loading" class="loader-folder">
+            <img th:src="@{/images/cursor.svg}" alt="" class="loader-cursor">
+        </div>
+    </div>
+
+    <a th:href="@{/}" class="brand">
+        <img th:src="@{/images/logo.svg}" alt="Home" height="60">
+    </a>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+
+        <!-- only ADMIN sees these -->
+        <a th:if="${isAdmin}" th:href="@{/sellers}">Manage Sellers</a>
+        <a th:if="${isAdmin}" th:href="@{/customers}">Customer Profiles</a>
+
+        <!-- everyone logged in -->
+        <a th:href="@{/products}">Manage Products</a>
+        <a th:href="@{/products/by-seller}">Products by Seller</a>
+
+        <!-- ADMIN and CUSTOMER can order -->
+        <a th:if="${isAdmin or isCustomer}" th:href="@{/orders/new}">Place Orders</a>
+        <a th:if="${isAdmin or isCustomer}" th:href="@{/orders}">Order History</a>
+    </div>
+
+    <span class="user">Signed in as <b th:text="${username}"></b></span>
+    <form th:action="@{/logout}" method="post" class="logout">
+        <button type="submit">Logout</button>
+    </form>
+
+    <script th:src="@{/js/loader.js}"></script>
+</nav>
+</body>
+</html>

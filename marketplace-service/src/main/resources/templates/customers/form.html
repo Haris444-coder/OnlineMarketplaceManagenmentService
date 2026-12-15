@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Customer Form</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1 th:text="${customer.id == null} ? 'Register Customer' : 'Edit Customer'"></h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+    <form class="card validate" novalidate th:action="@{/customers/save}" th:object="${customer}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>First Name <input th:field="*{firstName}" required minlength="2"></label>
+        <label>Last Name <input th:field="*{lastName}" required minlength="2"></label>
+        <label>Email <input type="email" th:field="*{email}" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-error="Enter a valid email like name@example.com"></label>
+        <label>Phone <input th:field="*{phone}" required pattern="[0-9+\(\)\-\s]{7,20}" data-error="Enter a valid phone number (7-20 digits)"></label>
+        <label>Shipping Address <input th:field="*{address}" required minlength="5"></label>
+        <label>City <input th:field="*{city}" required minlength="2"></label>
+        <label>Country (optional) <input th:field="*{country}"></label>
+        <br>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn" th:href="@{/customers}">Cancel</a>
+    </form>
+</main>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

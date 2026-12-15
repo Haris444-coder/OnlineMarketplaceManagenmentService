@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Customer Details</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Customer Details</h1>
+    <div class="card" th:object="${customer}">
+        <p><b>Name:</b> <span th:text="*{firstName + ' ' + lastName}"></span></p>
+        <p><b>Email:</b> <span th:text="*{email}"></span></p>
+        <p><b>Phone:</b> <span th:text="*{phone}"></span></p>
+        <p><b>Address:</b> <span th:text="*{address}"></span></p>
+        <p><b>City:</b> <span th:text="*{city}"></span></p>
+        <p><b>Country:</b> <span th:text="*{country}"></span></p>
+    </div>
+    <a class="btn" th:href="@{/customers/{id}/edit(id=${customer.id})}">Edit</a>
+    <a class="btn" th:href="@{/orders(customerId=${customer.id})}">Order History</a>
+    <a class="btn" th:href="@{/customers}">Back</a>
+</main>
+</body>
+</html>

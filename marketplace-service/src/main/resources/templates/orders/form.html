@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Group 7 Project - COMP303_001 | Parineet Kaur | <your number> | 2026-12-13 | Place order page -->
+<head><title>Place Order</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Place an Order</h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <form class="card" th:action="@{/orders/save}" th:object="${order}" method="post">
+        <label>Customer
+            <select th:field="*{customerId}" required>
+                <option value="">-- choose customer --</option>
+                <option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+        </label>
+
+        <h2>Products</h2>
+        <p>Choose up to 5 products. Leave unused rows empty.</p>
+        <table>
+            <tr><th>Product</th><th>Quantity</th></tr>
+            <tr th:each="item, stat : *{items}" class="item-row">
+                <td>
+                    <select th:field="*{items[__${stat.index}__].productId}" class="product-select">
+                        <option value="" data-price="0">-- none --</option>
+                        <option th:each="p : ${products}" th:value="${p.id}"
+                                th:attr="data-price=${p.price}"
+                                th:text="${p.name + ' ($' + #numbers.formatDecimal(p.price, 1, 2) + ', ' + p.stock + ' in stock)'}"></option>
+                    </select>
+                </td>
+                <td><input type="number" min="1" th:field="*{items[__${stat.index}__].quantity}" class="qty-input"></td>
+            </tr>
+        </table>
+
+        <h2>Estimated total: $<span id="order-total">0.00</span></h2>
+        <button class="btn" type="submit">Place Order</button>
+        <a class="btn" th:href="@{/orders}">Cancel</a>
+    </form>
+</main>
+
+<!-- recalculates the total whenever a product or quantity changes -->
+<script>
+    function updateTotal() {
+        var total = 0;
+        document.querySelectorAll(".item-row").forEach(function (row) {
+            var option = row.querySelector(".product-select").selectedOptions[0];
+            var price = parseFloat(option ? option.dataset.price : 0) || 0;
+            var qty = parseInt(row.querySelector(".qty-input").value) || 0;
+            total += price * qty;
+        });
+        document.getElementById("order-total").textContent = total.toFixed(2);
+    }
+    document.querySelectorAll(".product-select, .qty-input").forEach(function (el) {
+        el.addEventListener("input", updateTotal);
+        el.addEventListener("change", updateTotal);
+    });
+    updateTotal();
+</script>
+</body>
+</html>

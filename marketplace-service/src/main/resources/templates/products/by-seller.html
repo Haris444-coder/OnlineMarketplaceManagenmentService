@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Products by Seller</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Products by Seller</h1>
+    <form class="card" th:action="@{/products/by-seller}" method="get">
+        <label>Seller
+            <select name="sellerId">
+                <option value="">-- choose seller --</option>
+                <option th:each="s : ${sellers}" th:value="${s.id}" th:text="${s.name}"
+                        th:selected="${s.id == sellerId}"></option>
+            </select>
+        </label>
+        <button class="btn" type="submit">Show products</button>
+    </form>
+    <table>
+        <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr>
+        <tr th:each="p : ${products}">
+            <td><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}"></a></td>
+            <td th:text="${p.category}"></td>
+            <td th:text="${'$' + #numbers.formatDecimal(p.price, 1, 2)}"></td>
+            <td th:text="${p.stock}"></td>
+            <td th:text="${p.status}"></td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

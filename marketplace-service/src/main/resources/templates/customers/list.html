@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Customers</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="icon" th:href="@{/images/logo.svg}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main>
+    <h1>Customer Profiles</h1>
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+    <a class="btn" th:href="@{/customers/new}">+ Register Customer</a>
+    <table>
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Actions</th></tr>
+        <tr th:each="c : ${customers}">
+            <td th:text="${c.firstName + ' ' + c.lastName}"></td>
+            <td th:text="${c.email}"></td>
+            <td th:text="${c.phone}"></td>
+            <td th:text="${c.city}"></td>
+            <td>
+                <a class="btn" th:href="@{/customers/{id}(id=${c.id})}">View</a>
+                <a class="btn" th:href="@{/customers/{id}/edit(id=${c.id})}">Edit</a>
+                <form class="inline" th:action="@{/customers/{id}/delete(id=${c.id})}" method="post"
+                      onsubmit="return confirm('Delete this customer?');">
+                    <button class="btn danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

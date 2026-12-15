@@ -1,0 +1,921 @@
+{
+  "info": {
+    "_postman_id": "56df4c66-4312-40dd-8851-90d04fdda194",
+    "name": "COMP303-Group 7 Marketplace API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43731084",
+    "_collection_link": "https://go.postman.co/collection/43731084-56df4c66-4312-40dd-8851-90d04fdda194?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Seller",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John Smith\",\r\n    \"businessName\": \"TechZone Electronics\",\r\n    \"email\": \"john@example.com\",\r\n    \"phone\": \"4165550100\",\r\n    \"businessAddress\": \"100 King Street, Toronto\",\r\n    \"registrationDate\": \"2026-12-12\",\r\n    \"status\": \"ACTIVE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/sellers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "sellers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Michael\",\r\n    \"lastName\": \"Johnson\",\r\n    \"email\": \"michael@example.com\",\r\n    \"phone\": \"6475550100\",\r\n    \"address\": \"200 Queen Street\",\r\n    \"city\": \"Toronto\",\r\n    \"country\": \"Canada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Mechanical Keyboard\",\r\n    \"description\": \"RGB mechanical gaming keyboard\",\r\n    \"category\": \"Electronics\",\r\n    \"price\": 89.99,\r\n    \"stock\": 10,\r\n    \"sellerId\": \"6b1cda2b203b022e3112e0bf\",\r\n    \"status\": \"AVAILABLE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"customerId\": \"6b1cdac3203b022e3112e0c0\",\r\n    \"items\": [\r\n        {\r\n            \"productId\": \"6b1cdae5203b022e3112e0c1\",\r\n            \"quantity\": 3\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Insufficient Stock Test",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"customerId\": \"6b1cdac3203b022e3112e0c0\",\r\n    \"items\": [\r\n        {\r\n            \"productId\": \"6b1cdae5203b022e3112e0c1\",\r\n            \"quantity\": 20\r\n        }\r\n    ],\r\n    \"status\": \"PLACED\",\r\n    \"orderDate\": \"2026-12-12\",\r\n    \"shippingAddress\": \"200 Queen Street\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Order",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"customerId\": \"6b1cdac3203b022e3112e0c0\",\r\n    \"items\": [\r\n        {\r\n            \"productId\": \"6b1cdae5203b022e3112e0c1\",\r\n            \"quantity\": 5\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transaction Rollback Test",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"customerId\": \"6b1cdac3203b022e3112e0c0\",\r\n    \"items\": [\r\n        {\r\n            \"productId\": \"6b1cdae5203b022e3112e0c1\",\r\n            \"quantity\": 20\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Order By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Order Status",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"status\": \"PROCESSING\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Status Transition Test",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"status\": \"DELIVERED\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Order",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Order Copy",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Order",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1cdb8f203b022e3112e0c2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1cdb8f203b022e3112e0c2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/6b1cdae5203b022e3112e0c1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "6b1cdae5203b022e3112e0c1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Products By Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/search?name=keyboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "keyboard"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Products By Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/category/Electronics",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "category",
+            "Electronics"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Products By Seller",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/seller/6b1cda2b203b022e3112e0bf",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "seller",
+            "6b1cda2b203b022e3112e0bf"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Low Stock Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/low-stock?stock=5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "low-stock"
+          ],
+          "query": [
+            {
+              "key": "stock",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DTO Validation Test",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"\",\r\n    \"businessName\": \"\",\r\n    \"email\": \"invalid-email\",\r\n    \"phone\": \"\",\r\n    \"businessAddress\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/sellers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "sellers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Seller Dependency Test",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/sellers/6b1cda2b203b022e3112e0bf",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "sellers",
+            "6b1cda2b203b022e3112e0bf"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Customer Dependency Test",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/customers/6b1cdac3203b022e3112e0c0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "customers",
+            "6b1cdac3203b022e3112e0c0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Product Dependency Test",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/6b1cdae5203b022e3112e0c1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "6b1cdae5203b022e3112e0c1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Seller",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John Smith\",\r\n    \"businessName\": \"TechZone Electronics Canada\",\r\n    \"email\": \"john@example.com\",\r\n    \"phone\": \"4165550200\",\r\n    \"businessAddress\": \"150 King Street, Toronto\",\r\n    \"status\": \"ACTIVE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/sellers/6b1cda2b203b022e3112e0bf",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "sellers",
+            "6b1cda2b203b022e3112e0bf"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Customer",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Michael\",\r\n    \"lastName\": \"Johnson\",\r\n    \"email\": \"michael@example.com\",\r\n    \"phone\": \"6475550200\",\r\n    \"address\": \"300 Queen Street\",\r\n    \"city\": \"Toronto\",\r\n    \"country\": \"Canada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/customers/6b1cdac3203b022e3112e0c0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "customers",
+            "6b1cdac3203b022e3112e0c0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Mechanical Keyboard\",\r\n    \"description\": \"Premium RGB mechanical gaming keyboard\",\r\n    \"category\": \"Electronics\",\r\n    \"price\": 99.99,\r\n    \"stock\": 7,\r\n    \"sellerId\": \"6b1cda2b203b022e3112e0bf\",\r\n    \"status\": \"AVAILABLE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/products/6b1cdae5203b022e3112e0c1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "6b1cdae5203b022e3112e0c1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Historical Order Pricing",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/orders/6b1ce51bfd50a864d77f96f0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "6b1ce51bfd50a864d77f96f0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Customer Order History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/orders/customer/6b1cdac3203b022e3112e0c0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "orders",
+            "customer",
+            "6b1cdac3203b022e3112e0c0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Zero Stock Test",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Mechanical Keyboard\",\r\n    \"description\": \"Premium RGB mechanical gaming keyboard\",\r\n    \"category\": \"Electronics\",\r\n    \"price\": 99.99,\r\n    \"stock\": 0,\r\n    \"sellerId\": \"6b1cda2b203b022e3112e0bf\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/products/6b1cdae5203b022e3112e0c1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "6b1cdae5203b022e3112e0c1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Restore Product Availability",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Mechanical Keyboard\",\r\n    \"description\": \"Premium RGB mechanical gaming keyboard\",\r\n    \"category\": \"Electronics\",\r\n    \"price\": 99.99,\r\n    \"stock\": 7,\r\n    \"sellerId\": \"6b1cda2b203b022e3112e0bf\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/products/6b1cdae5203b022e3112e0c1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "6b1cdae5203b022e3112e0c1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Temporary Seller",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Test Seller\",\r\n    \"businessName\": \"Temporary Business\",\r\n    \"email\": \"testseller@example.com\",\r\n    \"phone\": \"4165550300\",\r\n    \"businessAddress\": \"Toronto, Canada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/sellers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "sellers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Temporary Customer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Test\",\r\n    \"lastName\": \"Customer\",\r\n    \"email\": \"testcustomer@example.com\",\r\n    \"phone\": \"6475550300\",\r\n    \"address\": \"100 Test Street\",\r\n    \"city\": \"Toronto\",\r\n    \"country\": \"Canada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Temporary Product",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Test Mouse\",\r\n    \"description\": \"Temporary product for deletion testing\",\r\n    \"category\": \"Electronics\",\r\n    \"price\": 29.99,\r\n    \"stock\": 5,\r\n    \"sellerId\": \"6b1cda2b203b022e3112e0bf\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Temporary Seller",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/sellers/6b1cec2cdd59adc1fc066318",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "sellers",
+            "6b1cec2cdd59adc1fc066318"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Temporary Customer",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/customers/6b1cec77dd59adc1fc066319",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "customers",
+            "6b1cec77dd59adc1fc066319"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Temporary Product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/products/6b1cecbddd59adc1fc06631a",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "products",
+            "6b1cecbddd59adc1fc06631a"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
