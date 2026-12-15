@@ -86,7 +86,7 @@ public class CustomersController {
                 .post()
                 .uri("/api/customers")
                 .header("Authorization", authorization)
-                .bodyValue(data)
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )
@@ -102,7 +102,7 @@ public class CustomersController {
                 .put()
                 .uri(path)
                 .header("Authorization", authorization)
-                .bodyValue(data)
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )

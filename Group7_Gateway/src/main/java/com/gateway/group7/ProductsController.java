@@ -155,7 +155,7 @@ public class ProductsController {
             return webClient.post()
                     .uri("/api/products")
                     .header("Authorization", authorization)
-                    .bodyValue(productData)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(productData)
                     .exchangeToMono(response -> response.toEntity(String.class))
                     .onErrorResume(error ->
                             Mono.just(ResponseEntity.status(503)
@@ -180,7 +180,7 @@ public class ProductsController {
             return webClient.put()
                     .uri("/api/products/" + id)
                     .header("Authorization", authorization)
-                    .bodyValue(productData)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(productData)
                     .exchangeToMono(response -> response.toEntity(String.class))
                     .onErrorResume(error ->
                             Mono.just(ResponseEntity.status(503)

@@ -127,7 +127,7 @@ public class OrdersController {
                 .post()
                 .uri(path)
                 .header("Authorization", authorization)
-                .bodyValue(data)
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )
@@ -143,7 +143,7 @@ public class OrdersController {
                 .put()
                 .uri(path)
                 .header("Authorization", authorization)
-                .bodyValue(data)
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )
@@ -159,7 +159,7 @@ public class OrdersController {
                 .patch()
                 .uri(path)
                 .header("Authorization", authorization)
-                .bodyValue(data)
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(data)
                 .exchangeToMono(response ->
                     response.toEntity(String.class)
                 )

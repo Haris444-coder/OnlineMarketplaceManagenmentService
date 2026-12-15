@@ -71,7 +71,7 @@ public class SellersController {
             return webClient.post()
                     .uri("/api/sellers")
                     .header("Authorization", authorization)
-                    .bodyValue(sellerData)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(sellerData)
                     .exchangeToMono(response -> response.toEntity(String.class))
                     .onErrorResume(error ->
                             Mono.just(ResponseEntity.status(503)
@@ -95,7 +95,7 @@ public class SellersController {
             return webClient.put()
                     .uri("/api/sellers/" + id)
                     .header("Authorization", authorization)
-                    .bodyValue(sellerData)
+                    .contentType(org.springframework.http.MediaType.APPLICATION_JSON).bodyValue(sellerData)
                     .exchangeToMono(response -> response.toEntity(String.class))
                     .onErrorResume(error ->
                             Mono.just(ResponseEntity.status(503)
